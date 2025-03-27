@@ -1,5 +1,5 @@
 export const baseUrl = process.env.NODE_ENV === 'development'
-  ? 'https://forum.studiogoose.dk'
+  ? 'http://localhost:8000'
   : 'https://forum.rollespilsfabrikken.dk';
 
 export const alwaysHeaders = {
