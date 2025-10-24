@@ -11,6 +11,7 @@ import ForumCalendarEditorDialog from '@/components/ForumCalendarEditorDialog.vu
 import CalendarEventEditorDialog from '@/components/CalendarEventEditorDialog.vue';
 import CalendarEventDeleteDialog from '@/components/CalendarEventDeleteDialog.vue';
 import FileUploaderDialog from '@/components/FileUploaderDialog.vue';
+import Markdown from 'vue3-markdown-it';
 
 Vue.config.productionTip = false;
 
@@ -38,6 +39,10 @@ Vue.use((vue) => {
     } while (component);
   };
 });
+
+const app = createApp(App);
+app.component('VueMarkdown', Markdown);
+app.component('vue-markdown', Markdown);
 
 new Vue({
   router,
