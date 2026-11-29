@@ -3,3 +3,4 @@ test-results/
 playwright-report/
 # Baseline PNGs are kept locally (regenerable from the legacy stack). Commit them only if you decide to.
 screenshots/
+screenshots-*/

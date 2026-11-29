@@ -22,5 +22,17 @@ npm run baseline   # record screenshots/ from the LEGACY app (only ever against 
 npm run compare    # check the current app against them; diffs land in playwright-report/
 ```
 `screenshots/` is gitignored (about 100 PNGs). It can always be regenerated from the legacy stack.
-Expected, approved differences after the upgrade: the shared-comment page for non-superusers (B1 fix),
-math rendering (decision 3), editor preview (decision 4).
+Since 2026-11-29 the baseline is recorded from the legacy frontend against the **Laravel 13 backend**, so backend
+fixes (B1, B8, B9, S1) are already in it and any difference is caused by the frontend.
+Expected, approved frontend differences: math rendering (decision 3: `$…$` is plain text now), editor preview (decision 4).
+
+Tests start at most every `PACE_MS` (default 10 s, the legacy app's natural pace). The API allows 60 requests per
+minute for the app and the suite together, and a rate-limited page shows a spinner instead of content.
+When an approved change shifts a page (math on the Markdown test post adds ~35 px), the rest of that page can't be compared
+pixel-for-pixel against the old baseline (fractional shifts change anti-aliasing). `node diff-bands.mjs` shows which rows differ.
+To verify the rest exactly: remove the changed content from the local test data, record a variant baseline from the legacy app
+with `SNAPSHOT_DIR=screenshots-nomath npx playwright test -g '<names>' --update-snapshots`, compare the new app with the same
+`SNAPSHOT_DIR`, then restore the data. (Done 2026-11-29 for the 8 Markdown-post scenarios: identical, dev server and production bundle.)
+
+To check the **production bundle** instead of the dev server, build it against the local API and serve it on :8080:
+`VITE_API_BASE_URL=http://localhost:8000 npx vite build --outDir <dir>` then `npx vite preview --outDir <dir> --port 8080`.

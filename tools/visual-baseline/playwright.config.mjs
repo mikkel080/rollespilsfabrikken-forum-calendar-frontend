@@ -3,8 +3,9 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: '.',
   testMatch: /.*\.spec\.mjs/,
-  // Baseline images live next to the suite, one folder per viewport.
-  snapshotPathTemplate: '{testDir}/screenshots/{projectName}/{arg}{ext}',
+  // Baseline images live next to the suite, one folder per viewport. SNAPSHOT_DIR selects another set
+  // (e.g. a baseline recorded on modified data to verify a page whose approved change shifts the layout).
+  snapshotPathTemplate: `{testDir}/${process.env.SNAPSHOT_DIR ?? 'screenshots'}/{projectName}/{arg}{ext}`,
   fullyParallel: false,
   workers: 1,
   retries: 0,

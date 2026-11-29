@@ -41,12 +41,26 @@ test.beforeAll(async () => {
   await api.dispose();
 });
 
+// The API allows 60 requests per minute (throttle:60,1), shared by the app and this suite. A fast frontend
+// runs into it, and a rate-limited page (stuck spinner) is not a rendering difference. So tests start at most
+// every PACE_MS, which is about the legacy app's natural pace. Module state resets when a worker restarts
+// after a failure, hence the full wait before the first test of a worker.
+const PACE_MS = Number(process.env.PACE_MS ?? 10_000);
+let lastTestStart = Date.now();
+test.beforeEach(async () => {
+  const wait = lastTestStart + PACE_MS - Date.now();
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+  lastTestStart = Date.now();
+});
+
 // Things that legitimately differ between runs: relative/creation times, blinking editor cursor.
 const MASKS = [
   '.date', '.post-edited', '.comment-edited', '.misc-info',
   '.CodeMirror-cursors', '.CodeMirror-cursor',
   // Error pages echo the requested uuid, which changes with every data reset.
   '.attempted-comment', '.attempted-event',
+  // Event viewer: "Oprettet <date> kl. <time>" is the creation time of the data run.
+  '.fields .field:nth-child(3) p',
 ];
 
 async function settle(page) {
@@ -95,7 +109,6 @@ const PAGES = [
   ['member-home', 'member', () => '/'],
   ['member-forum-all', 'member', () => '/forum'],
   ['member-forum-andet', 'member', () => '/forum/andet'],
-  ['member-forum-unknown', 'member', () => '/forum/findes-ikke'],
   ['member-post-markdown', 'member', () => t`/forum/andet/opslag/${'postMd'}`],
   ['member-post-plain', 'member', () => t`/forum/andet/opslag/${'postPlain'}`],
   ['member-post-missing', 'member', () => '/forum/andet/opslag/00000000-0000-4000-8000-000000000000'],
@@ -125,6 +138,15 @@ for (const [name, actor, path] of PAGES) {
     await shot(page, name);
   });
 }
+
+// A direct load of /forum/<unknown> races the forum-list request (B12 in CLAUDE.md): it may or
+// may not show an error dialog. Navigate in-app instead (forums already loaded), which is deterministic.
+test('member-forum-unknown', async ({ page }) => {
+  await open(page, 'member', '/forum');
+  await page.goto('/#/forum/findes-ikke');
+  await settle(page);
+  await shot(page, 'member-forum-unknown');
+});
 
 // ---------------------------------------------------------------- interactions
 test('guest-login-forgot-password-prompt', async ({ page }) => {
