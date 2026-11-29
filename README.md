@@ -34,8 +34,10 @@ node bumpVersion.js
 npm run build
 ```
 `bumpVersion.js` writes the version shown in the footer. The build ends up in `dist/`.
-Deploy as described in the backend README: copy `dist/*` into the backend's `public/` and paste the
-built `dist/index.html` into `resources/views/welcome.blade.php`.
+For a deployment you don't build here by hand: the backend's `tools/release/build-release.sh` builds this repo
+(Node 24, `bumpVersion.js`, `npm run build`), puts `dist/*` into the backend's `public/` and generates
+`welcome.blade.php` from `dist/index.html`. See the backend README and `docs/CUTOVER.md`.
+`VITE_API_BASE_URL` (optional, at build time) points a build at another backend, e.g. a staging site.
 
 ### Lints files
 ```
