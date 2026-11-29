@@ -56,10 +56,10 @@ export default {
 .open-sidebar-fade-enter-active {
   transition: 0.5s;
 }
-.open-sidebar-slide-enter, .open-sidebar-slide-leave-to {
+.open-sidebar-slide-enter-from, .open-sidebar-slide-leave-to {
   transform: translate(-100%, 0);
 }
-.open-sidebar-fade-enter, .open-sidebar-fade-leave-to {
+.open-sidebar-fade-enter-from, .open-sidebar-fade-leave-to {
   opacity: 0;
 }
 </style>

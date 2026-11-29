@@ -12,12 +12,10 @@
         </span>
       </p>
       <div class="comment-body">
-        <vue-markdown
+        <MarkdownContent
           class="md-content "
-          :breaks="true"
-          :html="false"
-          :emoji="false"
-        >{{ body }}</vue-markdown>
+          :source="body"
+        />
         <p v-if="createdAt < updatedAt" class="comment-edited">
           Kommentar redigeret for {{ toElapsedTimeStr(updatedAt) }} siden
         </p>
@@ -102,7 +100,7 @@
 </template>
 
 <script>
-import VueMarkdown from 'vue-markdown';
+import MarkdownContent from '@/components/MarkdownContent.vue';
 import CommentCreator from '@/components/CommentCreator.vue';
 import CommentEditor from '@/components/CommentEditor.vue';
 import UserAvatar from '@/components/UserAvatar.vue';
@@ -116,7 +114,7 @@ export default {
   components: {
     CommentCreator,
     CommentEditor,
-    VueMarkdown,
+    MarkdownContent,
     UserAvatar,
   },
 
@@ -303,7 +301,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .comment {
   display: grid;

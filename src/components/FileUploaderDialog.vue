@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import DialogMixin from 'vuejs-dialog/dist/vuejs-dialog-mixin.min';
+import DialogMixin from '@/plugins/dialog/dialogMixin';
 import store from '@/store/store';
 import { MAX_FILE_SIZE } from '@/api/constants';
 
@@ -112,7 +112,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 form {
   max-height: 80vh;

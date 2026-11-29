@@ -96,7 +96,7 @@ a {
 </style>
 
 <style lang="scss">
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .post-list-item {
   position: relative;

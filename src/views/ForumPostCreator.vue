@@ -162,9 +162,9 @@ export default {
 };
 </script>
 
-<style src="vue-multiselect/dist/vue-multiselect.min.css"></style>
+<style src="../components/vendor/vue-multiselect.min.css"></style>
 <style lang="scss">
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .multiselect__option--highlight, .multiselect__option--highlight:after {
   background-color: $primary-accent;
@@ -172,7 +172,7 @@ export default {
 </style>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .post-creator-wrapper {
   h1 {

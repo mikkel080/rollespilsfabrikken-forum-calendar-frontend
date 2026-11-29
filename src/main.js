@@ -1,10 +1,11 @@
-import Vue from 'vue';
-import Editor from 'v-markdown-editor';
-import VuejsDialog from 'vuejs-dialog';
+import { createApp } from 'vue';
+import MarkdownEditor from '@/components/vendor/MarkdownEditor.vue';
+import dialog, { dialog as dialogApi } from '@/plugins/dialog';
 import App from './App.vue';
 import router from './router';
 import store from '@/store/store';
-import 'vuejs-dialog/dist/vuejs-dialog.min.css';
+// Same position in the CSS order as 'vuejs-dialog/dist/vuejs-dialog.min.css' had.
+import '@/plugins/dialog/vuejs-dialog.min.css';
 import RolesPickerDialog from '@/components/RolesPickerDialog.vue';
 import RoleEditorDialog from '@/components/RoleEditorDialog.vue';
 import ForumCalendarEditorDialog from '@/components/ForumCalendarEditorDialog.vue';
@@ -12,35 +13,30 @@ import CalendarEventEditorDialog from '@/components/CalendarEventEditorDialog.vu
 import CalendarEventDeleteDialog from '@/components/CalendarEventDeleteDialog.vue';
 import FileUploaderDialog from '@/components/FileUploaderDialog.vue';
 
-Vue.config.productionTip = false;
+const app = createApp(App);
 
-Vue.use(Editor);
-Vue.use(VuejsDialog, {
+app.component('markdown-editor', MarkdownEditor);
+app.use(dialog, {
   okText: 'Fortsæt',
   cancelText: 'Fortryd',
 });
 
-Vue.dialog.registerComponent('role-picker-dialog', RolesPickerDialog);
-Vue.dialog.registerComponent('role-editor-dialog', RoleEditorDialog);
-Vue.dialog.registerComponent('forum-calendar-editor-dialog', ForumCalendarEditorDialog);
-Vue.dialog.registerComponent('calendar-event-editor-dialog', CalendarEventEditorDialog);
-Vue.dialog.registerComponent('calendar-event-delete-dialog', CalendarEventDeleteDialog);
-Vue.dialog.registerComponent('file-upload-dialog', FileUploaderDialog);
+dialogApi.registerComponent('role-picker-dialog', RolesPickerDialog);
+dialogApi.registerComponent('role-editor-dialog', RoleEditorDialog);
+dialogApi.registerComponent('forum-calendar-editor-dialog', ForumCalendarEditorDialog);
+dialogApi.registerComponent('calendar-event-editor-dialog', CalendarEventEditorDialog);
+dialogApi.registerComponent('calendar-event-delete-dialog', CalendarEventDeleteDialog);
+dialogApi.registerComponent('file-upload-dialog', FileUploaderDialog);
 
 // This provides a $bubble method that emits an event on ALL parent components.
-Vue.use((vue) => {
-  // eslint-disable-next-line no-param-reassign
-  vue.prototype.$bubble = function $bubble(eventName, ...args) {
-    let component = this;
-    do {
-      component.$emit(eventName, ...args);
-      component = component.$parent;
-    } while (component);
-  };
-});
+app.config.globalProperties.$bubble = function $bubble(eventName, ...args) {
+  let component = this;
+  do {
+    component.$emit(eventName, ...args);
+    component = component.$parent;
+  } while (component);
+};
 
-new Vue({
-  router,
-  store,
-  render: h => h(App),
-}).$mount('#app');
+app.use(router);
+app.use(store);
+app.mount('#app');

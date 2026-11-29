@@ -17,6 +17,8 @@ import MarkdownEditorWrapper from '@/components/MarkdownEditorWrapper.vue';
 
 export default {
   name: 'CommentCreator',
+
+  emits: ['comment-updated'],
   components: {
     MarkdownEditorWrapper,
   },
@@ -98,7 +100,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 form {
   position: relative;

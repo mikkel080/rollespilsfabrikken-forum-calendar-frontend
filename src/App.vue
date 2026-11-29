@@ -21,9 +21,11 @@
     <PageSidebarWrapper class="sidebar-wrapper" ref="sidebar" />
     <main>
       <PageSidebar class="sidebar" :class="{ hidden: shouldHideSidebar || isLoading }" />
-      <transition v-if="!isLoading" name="fade" mode="out-in">
-        <router-view class="main-content" />
-      </transition>
+      <router-view v-if="!isLoading" v-slot="{ Component }">
+        <transition name="fade" mode="out-in">
+          <component :is="Component" class="main-content" />
+        </transition>
+      </router-view>
       <div v-else class="loading">
         <LoadingSpinner />
       </div>
@@ -48,6 +50,7 @@
         </div>
       </div>
     </footer>
+    <DialogHost />
   </div>
 </template>
 
@@ -56,6 +59,7 @@ import { mapGetters } from 'vuex';
 import PageSidebar from '@/components/PageSidebar.vue';
 import PageSidebarWrapper from '@/components/PageSidebarWrapper.vue';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
+import DialogHost from '@/plugins/dialog/DialogHost.vue';
 import { VERSION } from '@/constants';
 
 export default {
@@ -64,6 +68,7 @@ export default {
     PageSidebar,
     PageSidebarWrapper,
     LoadingSpinner,
+    DialogHost,
   },
 
   data() {
@@ -95,7 +100,7 @@ export default {
   },
 
   mounted() {
-    this.decideSidebarStatus(this.$router.history.current);
+    this.decideSidebarStatus(this.$router.currentRoute.value);
   },
 
   watch: {
@@ -104,7 +109,7 @@ export default {
     },
 
     isAuthenticated() {
-      this.decideSidebarStatus(this.$router.history.current);
+      this.decideSidebarStatus(this.$router.currentRoute.value);
     },
   },
 
@@ -117,7 +122,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 #app {
   font-family: $fonts;
@@ -179,8 +184,8 @@ export default {
 </style>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
-@import '@/assets/scss/consts.scss';
+@use '@/assets/scss/theme' as *;
+@use '@/assets/scss/consts' as *;
 
 .header {
   .open-sidebar-button {
@@ -302,7 +307,7 @@ footer {
   transition-timing-function: ease;
 }
 
-.fade-enter,
+.fade-enter-from,
 .fade-leave-active {
   opacity: 0;
 }
@@ -323,7 +328,7 @@ footer {
 </style>
 
 <style lang="scss">
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .md-content {
   overflow-y: auto;

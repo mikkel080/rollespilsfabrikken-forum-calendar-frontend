@@ -19,8 +19,8 @@
 </template>
 
 <script>
-import DialogMixin from 'vuejs-dialog/dist/vuejs-dialog-mixin.min';
-import { Chrome } from 'vue-color';
+import DialogMixin from '@/plugins/dialog/dialogMixin';
+import { Chrome } from '@ckpack/vue-color';
 import store from '@/store/store';
 
 export default {
@@ -85,7 +85,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .form-field {
   display: flex;

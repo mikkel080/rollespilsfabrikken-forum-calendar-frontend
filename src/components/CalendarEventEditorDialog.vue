@@ -15,7 +15,7 @@
 </template>
 
 <script>
-import DialogMixin from 'vuejs-dialog/dist/vuejs-dialog-mixin.min';
+import DialogMixin from '@/plugins/dialog/dialogMixin';
 import store from '@/store/store';
 import { recurringTypes } from '@/api/constants';
 import { OverlappingEventsError } from '@/api/errors';

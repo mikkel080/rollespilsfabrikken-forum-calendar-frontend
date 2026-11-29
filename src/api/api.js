@@ -1,4 +1,3 @@
-import download from 'downloadjs';
 import {
   makeUrl,
   makeAuthHeader,
@@ -7,6 +6,22 @@ import {
 } from '@/api/utils';
 import { alwaysHeaders } from '@/api/constants';
 import { UnauthorizedError, ServerError, ResourceNotFoundError } from '@/api/errors';
+
+// Replaces downloadjs (unmaintained): the same steps it took for a Blob in a modern browser.
+function download(blob, fileName) {
+  const anchor = document.createElement('a');
+  anchor.href = URL.createObjectURL(blob);
+  anchor.setAttribute('download', fileName);
+  anchor.className = 'download-js-link';
+  anchor.innerHTML = 'downloading...';
+  anchor.style.display = 'none';
+  document.body.appendChild(anchor);
+  setTimeout(() => {
+    anchor.click();
+    document.body.removeChild(anchor);
+    setTimeout(() => URL.revokeObjectURL(anchor.href), 250);
+  }, 66);
+}
 
 export async function fetchAllForums(token) {
   const numForumsPerPage = 15;
@@ -764,7 +779,7 @@ export async function downloadFile(token, {
   }
 
   const blob = await res.blob();
-  download(blob, fileName, blob.type);
+  download(blob, fileName);
 }
 
 export async function toggleSuperuser(token, userId) {

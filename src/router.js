@@ -1,6 +1,6 @@
-import Vue from 'vue';
-import Router from 'vue-router';
+import { createRouter, createWebHashHistory } from 'vue-router';
 import store from '@/store/store';
+import { parseQuery, stringifyQuery } from '@/routerQuery';
 import Calendar from '@/views/Calendar.vue';
 import CalendarEventViewer from '@/views/CalendarEventViewer.vue';
 import Forum from '@/views/Forum.vue';
@@ -21,9 +21,11 @@ import UserProfileView from './views/UserProfileView.vue';
 import EmailConfirmationPage from './views/EmailConfirmationPage.vue';
 import PasswordResetPage from './views/PasswordResetPage.vue';
 
-Vue.use(Router);
-
-const router = new Router({
+const router = createRouter({
+  // Hash URLs: emails link to /#/bekraeft-email and /#/nulstil-password.
+  history: createWebHashHistory(),
+  parseQuery,
+  stringifyQuery,
   routes: [
     {
       path: '/',
@@ -124,7 +126,7 @@ const router = new Router({
       },
     },
     {
-      path: '*',
+      path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: PageNotFound,
     },

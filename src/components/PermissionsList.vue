@@ -26,6 +26,8 @@
 export default {
   name: 'PermissionsList',
 
+  emits: ['update-perm'],
+
   props: {
     perms: {
       required: true,
@@ -56,7 +58,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .category-btn {
   font-family: $fonts;

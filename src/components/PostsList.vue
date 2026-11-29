@@ -27,9 +27,13 @@
 <script>
 import { mapGetters } from 'vuex';
 import PostsListItem from '@/components/PostsListItem.vue';
+import optionalParam from '@/routeParams';
 
 export default {
   name: 'PostsList',
+
+  emits: ['scroll-to-top'],
+
   components: {
     PostsListItem,
   },
@@ -73,7 +77,7 @@ export default {
 
       this.$emit('scroll-to-top');
 
-      const forumPathName = this.$router.history.current.params.forum;
+      const forumPathName = optionalParam(this.$router.currentRoute.value.params.forum);
       const { page, numPostsPerPage } = this;
 
       try {
@@ -113,7 +117,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .posts {
   list-style-type: none;

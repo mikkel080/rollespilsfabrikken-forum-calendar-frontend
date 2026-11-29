@@ -91,6 +91,8 @@ import UserAvatar from '@/components/UserAvatar.vue';
 
 export default {
   name: 'PageSidebar',
+
+  emits: ['close-sidebar'],
   components: {
     CalendarIcon,
     UserAvatar,
@@ -172,8 +174,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
-@import '@/assets/scss/consts.scss';
+@use '@/assets/scss/theme' as *;
+@use '@/assets/scss/consts' as *;
 
 $listitem-padding: 0.5rem;
 

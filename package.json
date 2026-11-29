@@ -2,35 +2,42 @@
   "name": "rollespilsfabrikken-forum-calendar-frontend",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint"
+    "dev": "vite",
+    "serve": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint ."
   },
   "dependencies": {
-    "core-js": "^2.6.5",
-    "downloadjs": "^1.4.7",
-    "v-markdown-editor": "github:KongBorup/v-markdown-editor",
-    "vue": "^2.6.10",
-    "vue-color": "^2.7.1",
-    "vue-markdown": "^2.2.4",
-    "vue-multiselect": "^2.1.6",
-    "vue-router": "^3.0.3",
-    "vuejs-dialog": "^1.4.1",
-    "vuex": "^3.0.1"
+    "@ckpack/vue-color": "^1.6.0",
+    "codemirror": "^5.65.21",
+    "markdown-it": "^15.0.3",
+    "markdown-it-abbr": "^2.0.0",
+    "markdown-it-deflist": "^4.0.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-ins": "^4.0.0",
+    "markdown-it-mark": "^4.0.0",
+    "markdown-it-sub": "^2.0.0",
+    "markdown-it-sup": "^2.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "vue": "^3.5.46",
+    "vue-multiselect": "^3.5.0",
+    "vue-router": "^4.6.5",
+    "vuex": "^4.1.0"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "^3.8.0",
-    "@vue/cli-plugin-eslint": "^3.8.0",
-    "@vue/cli-service": "^3.8.0",
-    "@vue/eslint-config-airbnb": "^4.0.0",
-    "babel-eslint": "^10.0.1",
-    "babel-runtime": "^6.26.0",
-    "eslint": "^5.16.0",
-    "eslint-plugin-vue": "^5.0.0",
-    "raw-loader": "^4.0.0",
-    "sass": "^1.18.0",
-    "sass-loader": "^7.1.0",
-    "vue-template-compiler": "^2.6.10"
+    "@eslint/js": "^10.0.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.12.1",
+    "globals": "^17.14.0",
+    "sass": "^1.108.2",
+    "vite": "^8.4.0"
   }
 }
