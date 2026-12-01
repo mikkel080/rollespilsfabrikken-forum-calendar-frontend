@@ -37,8 +37,10 @@ Restored in `markdownLegacyCompat.js` (would otherwise have been visible):
 - Links without `http://` (`www.example.dk`, `example.dk/side`) are linked again (linkify `fuzzyLink`).
 - `(p)` becomes `§` again (typographer).
 - Footnotes: repeated references show `[1]` (not `[1:1]`), back-links are `↩` without the emoji variation selector.
+- U+2028 (line separator), U+0085 and U+2424 count as line breaks again (pasted text; found in a production post,
+  where a bullet merged into the previous one).
 
-Not restored (corpus: guide 0/14, cases 7/116, CommonMark spec 47/652 differ). All of these come from the
+Not restored (corpus: guide 0/14, cases 7/120, CommonMark spec 47/652 differ). All of these come from the
 CommonMark spec changing between 0.25 (markdown-it 6) and 0.31 (markdown-it 15). Restoring them would mean
 keeping the old parser, which has known ReDoS vulnerabilities:
 
@@ -55,4 +57,16 @@ keeping the old parser, which has known ReDoS vulnerabilities:
   - smart quotes now also apply inside escaped HTML text (`<a href="x">` shows curly quotes) and not after `\'`;
   - tabs in list items/code blocks, `#\tFoo` is now a heading, `&#87654321;` stays literal.
 
-Run the check on the production bodies before cutover to see whether any real content is affected.
+## Production bodies (2026-12-01, copy of production on staging)
+
+All 490 posts and comments: 13 render differently, all from the list above, none lose content:
+
+- 2: tabs at the start of a line are dropped (invisible: the browser collapses that whitespace).
+- 4: a link whose text was pasted with `...` now shows `...` instead of the typographer's `…`.
+- 3: a few straight quotes now become curly (`"x"` → `“x”`, `'` → `‘`).
+- 2: numbered items separated by blank lines are now one list: same numbers, slightly less space between items.
+- 2: a `3)` / `2.` line straight after a text line is now a plain text line instead of an indented list item.
+- 1 (meeting minutes from January 2014): two items numbered `1.` and `2.` after two blank lines now continue the
+  list above and show `3.` and `4.` (two blank lines no longer end a list).
+
+Accepted as is (CommonMark changes; restoring them would mean keeping the old parser).

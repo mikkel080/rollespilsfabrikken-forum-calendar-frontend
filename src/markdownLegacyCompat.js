@@ -45,10 +45,21 @@ function paragraphSign(state) {
   });
 }
 
+// markdown-it 6.1.1 also treated U+2028 (line separator), U+0085 and U+2424 as line breaks; markdown-it 15
+// only normalises \r\n and \r. Pasted text (e.g. from Word) can contain U+2028, so a list item after one
+// would otherwise merge into the previous item. Same regex as 6.1.1, run before markdown-it's own rule.
+const LEGACY_NEWLINES_RE = /\r[\n\u0085]?|[\u2424\u2028\u0085]/g;
+
+function legacyNewlines(state) {
+  // eslint-disable-next-line no-param-reassign
+  state.src = state.src.replace(LEGACY_NEWLINES_RE, '\n');
+}
+
 export default function legacyCompat(md) {
   // linkify-it 1.x (legacy) linked www.example.dk and example.dk/path; markdown-it 15 turns that off.
   md.linkify.set({ fuzzyLink: true });
 
+  md.core.ruler.before('normalize', 'legacy_newlines', legacyNewlines);
   md.core.ruler.after('replacements', 'legacy_paragraph_sign', paragraphSign);
 
   /* eslint-disable no-param-reassign */

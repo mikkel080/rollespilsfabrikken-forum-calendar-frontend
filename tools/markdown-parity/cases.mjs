@@ -127,4 +127,9 @@ export default [
   '[x] uden liste',
   '- [ ]\n- [x]',
   '- [ ]  dobbelt mellemrum',
+  // Unusual line breaks (pasted text): markdown-it 6.1.1 treated these as newlines.
+  '- et punkt\u2028- næste punkt',
+  'Linje et\u2028Linje to',
+  'a\u0085b\u2424c',
+  'a\rb\r\u2028c\r\u0085d',
 ];
