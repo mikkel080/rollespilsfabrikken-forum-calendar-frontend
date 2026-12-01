@@ -42,6 +42,8 @@ import { simpleStringFormat } from '@/dateUtils';
 export default {
   name: 'UserAdminListItem',
 
+  emits: ['reload'],
+
   components: {
     UserAvatar,
   },
@@ -163,7 +165,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .user {
   display: grid;

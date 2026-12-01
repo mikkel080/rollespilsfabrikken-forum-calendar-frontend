@@ -1,20 +1,17 @@
 <template>
   <div class="view-container">
     <div class="content-container">
-      <vue-markdown
-          class="md-content"
-          :breaks="true"
-          :html="false"
-          :emoji="false"
-      >{{ guideMd }}</vue-markdown>
+      <MarkdownContent
+        class="md-content"
+        :source="guideMd"
+      />
     </div>
   </div>
 </template>
 
 <script>
-/* eslint import/no-webpack-loader-syntax: off */
-import VueMarkdown from 'vue-markdown';
-import guideMd from 'raw-loader!../assets/markdownGuide.md';
+import MarkdownContent from '@/components/MarkdownContent.vue';
+import guideMd from '../assets/markdownGuide.md?raw';
 
 export default {
   name: 'MarkdownGuideView',
@@ -26,7 +23,7 @@ export default {
   },
 
   components: {
-    VueMarkdown,
+    MarkdownContent,
   },
 };
 </script>

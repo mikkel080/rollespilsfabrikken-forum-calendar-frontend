@@ -33,6 +33,8 @@
 export default {
   name: 'ForumCalendarAdminListItem',
 
+  emits: ['change-priority', 'reload'],
+
   props: {
     // Entity is an alias for either a forum or a calendar object.
     entity: {
@@ -119,7 +121,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .ent-li-wrapper {
   display: flex;

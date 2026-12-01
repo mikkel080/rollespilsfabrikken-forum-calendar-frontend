@@ -97,8 +97,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
-@import '@/assets/scss/consts.scss';
+@use '@/assets/scss/theme' as *;
+@use '@/assets/scss/consts' as *;
 
 $border-style: 1px solid #ccc;
 

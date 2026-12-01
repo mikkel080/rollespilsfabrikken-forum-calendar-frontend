@@ -71,7 +71,7 @@ export default {
     },
 
     redirect() {
-      const queries = this.$router.history.current.query;
+      const queries = this.$router.currentRoute.value.query;
 
       if (queries.redirect) {
         const { redirect } = queries;
@@ -130,7 +130,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .login-wrapper {
   width: 100%;

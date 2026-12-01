@@ -144,7 +144,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .fail-wrapper, .success-wrapper {
   display: flex;

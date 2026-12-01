@@ -62,6 +62,8 @@ import PermissionsList from '@/components/PermissionsList.vue';
 export default {
   name: 'RolesAdminListItem',
 
+  emits: ['reload'],
+
   components: {
     PermissionsList,
   },
@@ -250,7 +252,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .role-li-wrapper {
   &:not(:last-child) {

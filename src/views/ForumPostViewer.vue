@@ -9,12 +9,10 @@
           <span class="date">Slået op for {{ toElapsedTimeStr(post.createdAt) }} siden</span>
           <h1 class="title">{{ post.title }}</h1>
         </div>
-        <vue-markdown
+        <MarkdownContent
           class="md-content post-content"
-          :breaks="true"
-          :html="false"
-          :emoji="false"
-        >{{ post.body }}</vue-markdown>
+          :source="post.body"
+        />
         <ul v-if="post.files.length > 0" class="files-list">
           <li
             v-for="file in post.files"
@@ -143,7 +141,7 @@
 
 <script>
 import { mapGetters } from 'vuex';
-import VueMarkdown from 'vue-markdown';
+import MarkdownContent from '@/components/MarkdownContent.vue';
 import CommentSection from '@/components/CommentSection.vue';
 import CommentCreator from '@/components/CommentCreator.vue';
 import PostUpdater from '@/components/PostUpdater.vue';
@@ -154,7 +152,7 @@ import { toElapsedTimeStr } from '@/dateUtils';
 export default {
   name: 'ForumPostViewer',
   components: {
-    VueMarkdown,
+    MarkdownContent,
     CommentSection,
     CommentCreator,
     PostUpdater,
@@ -345,8 +343,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
-@import '@/assets/scss/consts.scss';
+@use '@/assets/scss/theme' as *;
+@use '@/assets/scss/consts' as *;
 
 .post-container {
   position: relative;

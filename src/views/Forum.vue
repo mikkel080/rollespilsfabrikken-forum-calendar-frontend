@@ -60,6 +60,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex';
 import PostsList from '@/components/PostsList.vue';
+import optionalParam from '@/routeParams';
 
 export default {
   name: 'Forum',
@@ -94,7 +95,7 @@ export default {
   },
 
   beforeMount() {
-    const { forum } = this.$route.params;
+    const forum = optionalParam(this.$route.params.forum);
 
     if (forum !== this.$store.state.forum.currentForumView) {
       this.$store.dispatch('forum/resetPage');
@@ -122,7 +123,7 @@ export default {
         return;
       }
 
-      const newForumView = to.params.forum;
+      const newForumView = optionalParam(to.params.forum);
 
       if (newForumView !== this.$store.state.forum.currentForumView) {
         this.$store.dispatch('forum/resetPage');
@@ -166,7 +167,7 @@ export default {
         return;
       }
 
-      const forumPathName = this.$route.params.forum;
+      const forumPathName = optionalParam(this.$route.params.forum);
 
       this.isAllForums = forumPathName === undefined;
       const foundForum = this.forums.find(forum => forum.pathName === forumPathName);
@@ -180,7 +181,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 h1 {
   font-size: 1.6rem;

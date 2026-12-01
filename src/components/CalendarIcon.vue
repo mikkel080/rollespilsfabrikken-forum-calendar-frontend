@@ -1,6 +1,6 @@
 <template>
-  <!-- eslint-disable -->
   <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+    <!-- eslint-disable -->
     <g>
       <rect fill="none" height="402" width="582" y="-1" x="-1"/>
     </g>
@@ -10,13 +10,15 @@
       <text fill="rgba(0, 0, 0, 0.6)" xml:space="preserve" text-anchor="middle" font-size="9" font-weight="bold" y="17.978113" x="11" stroke-width="0">{{ todayDate }}</text>
       </g>
     </g>
+    <!-- eslint-enable -->
   </svg>
-  <!-- eslint-enable -->
 </template>
 
 <script>
 import { today } from '@/dateUtils';
 
+// The eslint comments sit inside <svg>: a comment next to the root would make the root a
+// fragment in dev builds (Vue 3 keeps comments there), which breaks class fall-through.
 export default {
   name: 'CalendarIcon',
 

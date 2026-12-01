@@ -33,7 +33,8 @@
 </template>
 
 <script>
-import 'v-markdown-editor/dist/v-markdown-editor.css';
+import '@/components/vendor/v-markdown-editor.css';
+import '@/components/vendor/codemirror-5.65-compat.css';
 import { mapState } from 'vuex';
 
 export default {
@@ -143,7 +144,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .markdown-editor-container {
   border: 1px solid #e8e8e8;

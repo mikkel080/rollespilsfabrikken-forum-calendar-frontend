@@ -33,6 +33,9 @@ import SingleComment from '@/components/SingleComment.vue';
 
 export default {
   name: 'CommentSection',
+
+  // Emitted on this component by $bubble from SingleComment.
+  emits: ['reload-post-view'],
   components: {
     SingleComment,
   },
@@ -72,7 +75,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .comment-section {
   .no-comments-msg {

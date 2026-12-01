@@ -1,4 +1,4 @@
-const fs = require('fs');
+import fs from 'node:fs';
 
 // The version will simply be the current timestamp in minutes.
 const generateVersion = () => {

@@ -1,0 +1,22 @@
+/*
+ * v-markdown-editor.css bundles CodeMirror 5.53's stylesheet (kept byte-for-byte for the look).
+ * CodeMirror 5.58 raised the hidden-scrollbar gap from 30px to 50px in its JS *and* its CSS; with the
+ * new JS and the old CSS, wrapped lines lose 20px of width and break differently. These are the rules
+ * that changed with it, copied from codemirror 5.65 lib/codemirror.css (MIT). Load after v-markdown-editor.css.
+ * (The other 5.65 CSS changes are vim fat-cursor styles, which this editor doesn't use.)
+ */
+.CodeMirror-scroll {
+  /* 50px is the magic margin used to hide the element's real scrollbars */
+  margin-bottom: -50px; margin-right: -50px;
+  padding-bottom: 50px;
+  z-index: 0;
+}
+.CodeMirror-sizer {
+  border-right: 50px solid transparent;
+}
+.CodeMirror-vscrollbar, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {
+  outline: none;
+}
+.CodeMirror-gutter {
+  margin-bottom: -50px;
+}

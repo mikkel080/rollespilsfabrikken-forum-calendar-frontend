@@ -6,7 +6,7 @@
 </template>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .not-found-wrapper {
   display: flex;

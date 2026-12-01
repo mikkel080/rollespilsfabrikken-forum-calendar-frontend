@@ -1,4 +1,4 @@
-FROM node:12.16.1
+FROM node:24
 
 RUN mkdir /app
 

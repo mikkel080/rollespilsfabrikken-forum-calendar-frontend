@@ -1,5 +1,4 @@
-/* eslint import/no-webpack-loader-syntax: off */
-import version from 'raw-loader!./assets/VERSION.txt';
+import version from './assets/VERSION.txt?raw';
 
 export const VERSION = version;
 

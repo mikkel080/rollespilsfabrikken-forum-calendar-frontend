@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import DialogMixin from 'vuejs-dialog/dist/vuejs-dialog-mixin.min';
+import DialogMixin from '@/plugins/dialog/dialogMixin';
 import Multiselect from 'vue-multiselect';
 import store from '@/store/store';
 
@@ -56,7 +56,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .instruction {
   margin-bottom: 0.5rem;

@@ -1,0 +1,14 @@
+{
+  "name": "rfab-visual-baseline",
+  "private": true,
+  "type": "module",
+  "description": "Screenshot parity suite for the Vue 3 upgrade (CLAUDE.md Phase 0.5 / 2.6)",
+  "scripts": {
+    "baseline": "playwright test --update-snapshots",
+    "compare": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

@@ -25,7 +25,7 @@
 </template>
 
 <script>
-import DialogMixin from 'vuejs-dialog/dist/vuejs-dialog-mixin.min';
+import DialogMixin from '@/plugins/dialog/dialogMixin';
 import Multiselect from 'vue-multiselect';
 import { affectRecurrenceOptions } from '@/api/constants';
 import store from '@/store/store';

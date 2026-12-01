@@ -120,6 +120,10 @@ import {
 export default {
   name: 'CalendarEventCreator',
 
+  // Must be declared: 'submit' is also a native event. Undeclared, the listener would fall
+  // through to the root <div>, catch the form's native submit too, and run twice.
+  emits: ['submit'],
+
   components: {
     Multiselect,
     LoadingSpinner,
@@ -336,7 +340,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/scss/theme.scss';
+@use '@/assets/scss/theme' as *;
 
 .event-creator-wrapper {
   h1 {

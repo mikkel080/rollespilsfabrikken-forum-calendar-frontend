@@ -1,6 +1,8 @@
-export const baseUrl = process.env.NODE_ENV === 'development'
+// VITE_API_BASE_URL (optional, build time) points a build at another backend, e.g. staging or a
+// local backend when testing the production bundle. Unset, nothing changes.
+export const baseUrl = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV
   ? 'http://localhost:8000'
-  : 'https://forum.rollespilsfabrikken.dk';
+  : 'https://forum.rollespilsfabrikken.dk');
 
 export const alwaysHeaders = {
   'Content-Type': 'application/json',
